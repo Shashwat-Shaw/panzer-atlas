@@ -1,0 +1,804 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PANZER ATLAS — Equipment Catalogue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#54603F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6C7955',
+        'light-on-primary-container': '#FAFFE8',
+        'light-secondary': '#735B23',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDDC97',
+        'light-on-secondary-container': '#785F27',
+        'light-tertiary': '#715369',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8B6B82',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FC',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F9F9FC',
+        'light-surface-dim': '#DADADC',
+        'light-surface-bright': '#F9F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F6',
+        'light-surface-container': '#EEEEF0',
+        'light-surface-container-high': '#E8E8EA',
+        'light-surface-container-highest': '#E2E2E5',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E2E3D7',
+        'light-on-surface-variant': '#45483F',
+        'light-outline': '#76786E',
+        'light-outline-variant': '#C6C7BB',
+        'light-inverse-surface': '#2F3133',
+        'light-inverse-on-surface': '#F0F0F3',
+        'light-inverse-primary': '#BECCA2',
+        'dark-primary': '#BECCA2',
+        'dark-on-primary': '#293417',
+        'dark-primary-container': '#889670',
+        'dark-on-primary-container': '#162005',
+        'dark-secondary': '#E3C380',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#59440D',
+        'dark-on-secondary-container': '#D0B171',
+        'dark-tertiary': '#E2BBD6',
+        'dark-on-tertiary': '#42283C',
+        'dark-tertiary-container': '#A9869F',
+        'dark-on-tertiary-container': '#2C1427',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121416',
+        'dark-on-background': '#E2E2E5',
+        'dark-surface': '#121416',
+        'dark-surface-dim': '#121416',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0E10',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#333537',
+        'dark-on-surface': '#E2E2E5',
+        'dark-surface-variant': '#45483F',
+        'dark-on-surface-variant': '#C6C7BB',
+        'dark-outline': '#909287',
+        'dark-outline-variant': '#45483F',
+        'dark-inverse-surface': '#E2E2E5',
+        'dark-inverse-on-surface': '#2F3133',
+        'dark-inverse-primary': '#566341',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .archival-grid-bg {
+      background-image: linear-gradient(to right, rgba(144, 146, 135, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(144, 146, 135, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased selection:bg-light-secondary-container dark:selection:bg-dark-secondary-container selection:text-light-on-secondary-container dark:selection:text-dark-on-secondary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Museum Institutional Header (Shell Parity with Homepage) -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-page-margin h-16 flex items-center justify-between gap-6">
+      <a href="../panzer-atlas-home/PanzerAtlasHome.html" class="flex items-baseline gap-3 group">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-sm">PANZER ATLAS</span>
+        <span class="hidden sm:inline font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-sm">DEUTSCHES PANZERARCHIV</span>
+      </a>
+
+      <nav aria-label="Primary museum navigation" class="hidden md:flex items-center gap-8">
+        <a href="../panzer-atlas-home/PanzerAtlasHome.html#featured-dossier" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-secondary dark:hover:text-dark-secondary uppercase tracking-wider transition-colors duration-state-change" data-design-text-token="label-md">Featured Plate</a>
+        <a href="../panzer-atlas-home/PanzerAtlasHome.html#period-navigation" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-secondary dark:hover:text-dark-secondary uppercase tracking-wider transition-colors duration-state-change" data-design-text-token="label-md">Periods</a>
+        <a href="#catalogue-top" aria-current="page" class="font-label text-label-md text-light-secondary dark:text-dark-secondary uppercase tracking-wider border-b border-light-secondary dark:border-dark-secondary pb-0.5" data-design-text-token="label-md">Catalogue</a>
+        <a href="../panzer-atlas-home/PanzerAtlasHome.html#development-graph" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-secondary dark:hover:text-dark-secondary uppercase tracking-wider transition-colors duration-state-change" data-design-text-token="label-md">Lineage</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- COMPONENT: button-secondary -->
+        <a href="../panzer-atlas-home/PanzerAtlasHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-2 bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-sm border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary hover:text-light-secondary dark:hover:text-dark-secondary">
+          <span data-design-text-token="label-md">Museum Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="catalogue-top">
+    <!-- 1. Catalogue Heading & Archival Introduction -->
+    <section class="border-b border-light-outline-variant dark:border-dark-outline-variant archival-grid-bg">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-page-margin py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">PERMANENT HOLDINGS · INVENTORY REGISTER</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Equipment Catalogue
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Systematic technical index of German armoured fighting vehicles from 1919 to the present. Filter by historical doctrine, chassis category, or production status to inspect individual archival dossiers.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-sm p-5 flex flex-col gap-3">
+            <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-sm">CLASSIFICATION KEY</span>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary border border-light-secondary dark:border-dark-secondary px-2 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">PROTOTYPE</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Experimental &amp; trials chassis</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">PRODUCTION</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Historical series vehicles</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary px-2 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">MODERN PLATFORM</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Contemporary Bundeswehr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Chronological Period Navigation & Filter Bar -->
+    <section aria-label="Catalogue period navigation and filters" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-page-margin pt-8 pb-6 flex flex-col gap-6">
+
+        <!-- Chronological Period Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Filter by historical period" class="flex flex-wrap border-b border-light-outline-variant dark:border-dark-outline-variant gap-6 lg:gap-8">
+            <button role="tab" aria-selected="true" data-period="all" class="period-tab pb-3 border-b-2 border-light-secondary dark:border-dark-secondary text-light-secondary dark:text-dark-secondary font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Periods (1919–2026)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-period="interwar" class="period-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">I · Interwar (1919–1938)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-period="wehrmacht" class="period-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">II · Wehrmacht (1939–1945)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-period="coldwar" class="period-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">III · Cold War (1956–1989)</span>
+            </button>
+            <button role="tab" aria-selected="false" data-period="contemporary" class="period-tab pb-3 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">IV · Contemporary (1990–2026)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Technical Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <!-- Search Input -->
+          <div class="md:col-span-5 flex flex-col gap-1.5">
+            <label for="catalogue-search" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">SEARCH DESIGNATION OR ARCHIVE CODE</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="catalogue-search" type="search" placeholder="e.g. Panther, Sd.Kfz. 181, Leopard 2A7V..." class="w-full pl-10 pr-4 py-2.5 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary focus:border-light-secondary dark:focus:border-dark-secondary">
+            </div>
+          </div>
+
+          <!-- Category Select -->
+          <div class="md:col-span-3 flex flex-col gap-1.5">
+            <label for="filter-category" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">VEHICLE CATEGORY</label>
+            <select id="filter-category" class="w-full px-3 py-2.5 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary focus:border-light-secondary dark:focus:border-dark-secondary">
+              <option value="all">All Categories</option>
+              <option value="Medium Tank">Medium Tank</option>
+              <option value="Heavy Tank">Heavy Tank</option>
+              <option value="Main Battle Tank">Main Battle Tank</option>
+              <option value="Assault Gun">Assault Gun / Tank Destroyer</option>
+              <option value="Infantry Fighting Vehicle">Infantry Fighting Vehicle</option>
+              <option value="Wheeled Armoured">Wheeled Armoured (8×8)</option>
+            </select>
+          </div>
+
+          <!-- Service Era / Classification Select -->
+          <div class="md:col-span-4 flex flex-col gap-1.5">
+            <label for="filter-status" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">CLASSIFICATION &amp; SERVICE ERA</label>
+            <select id="filter-status" class="w-full px-3 py-2.5 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary focus:border-light-secondary dark:focus:border-dark-secondary">
+              <option value="all">All Classifications</option>
+              <option value="prototype">Prototype (Reichswehr / Trials)</option>
+              <option value="production">Series Production (Wehrmacht / Cold War)</option>
+              <option value="modern">Modern Platform (Bundeswehr)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Visible Result Count & Active Filter Indicators -->
+        <div class="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="result-count" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface uppercase tabular-nums" data-design-text-token="label-md">
+              SHOWING 9 OF 9 ARCHIVAL RECORDS
+            </span>
+            <div id="active-filters" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+
+          <button id="reset-filters-btn" type="button" hidden class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-sm">Reset All Filters</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Asymmetric Editorial Equipment Listing -->
+    <section class="py-12 lg:py-section">
+      <div class="max-w-[1360px] mx-auto px-4 lg:px-page-margin">
+
+        <div id="catalogue-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Item 1 (Lead Horizontal Plate): Pz.Kpfw. V Panther Ausf. G -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="wehrmacht" data-category="Medium Tank" data-status="production" data-search="panzerkampfwagen v panther ausf g sd.kfz. 171 man daimler-benz 1943 1945" data-title="Pz.Kpfw. V Panther Ausf. G" data-code="INV-1944-SD171" data-era="ERA II · WEHRMACHT (1943–1945)" data-manufacturer="MAN / Daimler-Benz / Henschel" data-armament="7.5 cm KwK 42 L/70" data-armour="80 mm Sloped RHA (55°)" data-weight="44.8 t" data-engine="700 PS Maybach HL230 P30" data-notes="Designed as a direct technical response to sloped-armour encounters in 1941, the Panther combined high-velocity 7.5 cm L/70 ballistics with an 80 mm sloped glacis and overlapping torsion-bar suspension." class="catalogue-item lg:col-span-12 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+            <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto overflow-hidden border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfRh0sacPuYu-p-hPQgPaP-qsVl0WerPB6eKNN9mdmSqUj1-uuUsSktC-CpXXIDwiVJQB8AkfKLxamiaYnOUxEPIGtekfUgafPrR4jjcYGviO8-63064N9Pk6SKethqq7VVYvbmRqZZh1q9spUSj0yNSfJBQ-96oKOSafV-Otxos9ZBu40XuGimjskYCeabPwvb8oAHm3aHuy3Z4oat0uKQl9E8tMJhiJAvK3jzZ_GBSZdoMwncGco0PxlTOWofWE" alt="Panzerkampfwagen V Panther Ausf. G in dark museum gallery" class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-6 flex flex-col justify-between">
+              <div class="p-6 lg:p-8 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">SERIES PRODUCTION</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary uppercase tabular-nums" data-design-text-token="label-md">INV-1944-SD171 · 1943–1945</span>
+                </div>
+                <h2 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-md">
+                  Pz.Kpfw. V Panther Ausf. G
+                </h2>
+                <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-md">
+                  MANUFACTURER: MAN / DAIMLER-BENZ · MEDIUM TANK
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                  Standardized medium battle tank combining an 80 mm sloped glacis with the high-velocity 7.5 cm KwK 42 L/70 cannon and overlapping Schachtellaufwerk roadwheels.
+                </p>
+              </div>
+              <footer class="px-6 lg:px-8 py-4 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">44.8 t · 700 PS · 7.5 cm L/70</span>
+                <button type="button" class="open-dossier-btn inline-flex items-center gap-2 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Open Dossier</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Item 2 (7 cols): Leopard 2A7V (Modern Platform) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="contemporary" data-category="Main Battle Tank" data-status="modern" data-search="leopard 2a7v bundeswehr kmw krauss-maffei wegmann 2021 modern" data-title="Kampfpanzer Leopard 2A7V" data-code="INV-2021-BW07" data-era="ERA IV · CONTEMPORARY (2021–PRESENT)" data-manufacturer="Krauss-Maffei Wegmann (KNDS)" data-armament="120 mm Rh-120 L/55A1 Smoothbore" data-armour="Modular Composite + Mine Protection" data-weight="66.5 t" data-engine="1,500 PS MTU MB 873 Ka-501" data-notes="Current flagship main battle tank of the Bundeswehr, integrating upgraded high-pressure 120 mm L/55A1 ballistics, programmable DM11 airburst ammunition, and third-generation thermal optics." class="catalogue-item lg:col-span-7 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyrXxEdbwuCFyvJ4rnHn2Ms7jYV5W_m5R14u2Enk07lMHHAdTIjIceM0_ai_wqvdJE0jZkmU_VZeiN1k0UF8hUvSapDMMG9zyrl-Uwid5J2Zjx4bJXHyEcwVrJGTjcZFixUwEbnWi_ZeMXy4FZPDnr6s9aLpRspPboJYUKfr4FH2TEI4fPNU17LxY7GxU0lPdjg5k7g0DO0vbTW3IBu1EpH7VHSF2RJex9kgB-TtfqhiacKIbH5XofsY_I6T0" alt="Contemporary Leopard 2A7V main battle tank in dark museum hall" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">MODERN PLATFORM</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-2021-BW07 · 2021</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Kampfpanzer Leopard 2A7V</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">KRAUSS-MAFFEI WEGMANN · MAIN BATTLE TANK</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Modernized Bundeswehr main battle tank featuring modular passive glacis protection, auxiliary power unit, and 120 mm L/55A1 smoothbore gun.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">66.5 t · 1,500 PS</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 3 (5 cols): Großtraktor (Prototype) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="interwar" data-category="Medium Tank" data-status="prototype" data-search="grosstraktor großtraktor krupp rheinmetall daimler 1929 interwar prototype" data-title="Großtraktor (Versuchsfahrzeug)" data-code="INV-1929-GT01" data-era="ERA I · INTERWAR (1926–1930)" data-manufacturer="Krupp / Rheinmetall / Daimler-Benz" data-armament="7.5 cm KwK L/24" data-armour="14 mm Mild Steel (Trials)" data-weight="16.4 t" data-engine="250 PS BMW Va 6-Cylinder" data-notes="Six clandestine prototypes built in violation of the Treaty of Versailles and tested at the joint Kama tank school, establishing German multi-man turret and radio-equipped command concepts." class="catalogue-item lg:col-span-5 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[4/3] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCssLr8FBVKgoaSpzE3FIeKkt7asXiP4kxrdWx9j-GXY06XrU4YuafFvvWlu_hFFF_kKG4A5qRla64WWhtqW-aEwp-nK9hRvzUQ8hJ4o8nLle6lO8md1PeKFqRvsGNG6pMnn-j6wL3nMclVqcyV9Uskdm-CZJbSh3GANhJqy0cjU2ZfWn1mw81dv-O8uvu8cxiPEEFAQxJvK-4UCWCSLs4cgPiheYthq6osTO1CeRGx3GzRO6I58gpuPWiDqzb0snLf" alt="Archival monochrome photograph of 1929 Großtraktor interwar prototype tank" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary border border-light-secondary dark:border-dark-secondary px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">PROTOTYPE</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-1929-GT01 · 1929</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Großtraktor</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">KRUPP / RHEINMETALL · TRIALS PROTOTYPE</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Clandestine interwar experimental chassis tested at Kama, pioneering three-man turret ergonomics under agricultural cover nomenclature.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">16.4 t · 250 PS</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 4 (6 cols): Pz.Kpfw. VI Tiger Ausf. E -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="wehrmacht" data-category="Heavy Tank" data-status="production" data-search="panzerkampfwagen vi tiger ausf e sd.kfz. 181 henschel 1942 1944" data-title="Pz.Kpfw. VI Tiger Ausf. E" data-code="INV-1942-SD181" data-era="ERA II · WEHRMACHT (1942–1944)" data-manufacturer="Henschel &amp; Sohn, Kassel" data-armament="8.8 cm KwK 36 L/56" data-armour="100 mm Face-Hardened RHA" data-weight="57.0 t" data-engine="700 PS Maybach HL230 P45" data-notes="Heavy breakthrough tank armed with the 8.8 cm KwK 36 L/56 and interleaved Schachtellaufwerk torsion-bar suspension; 1,347 units completed between 1942 and 1944." class="catalogue-item lg:col-span-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUatf5wQqBwp4FcrTV4JwfNFkMuR1XS4L50LXxS1nBpjvWAZmLSK9ZJ1wNNnk5WASjqFQULTh6KmgN6S46k_4Skglt8jtk9OdgeP40gstP0GzWF-RsTNrIwIaPvxusibBHZou_y_8jhzwfQj0RjD9E02o7MsJrvKu0b28wIaSktU6JrhqIchSSXETmDpo_NwgMEQteeHOfSkLt9ST3-QZir1ELF8ifSM77RqqZ5QRMOkMV-KshgMqr_62oVCUX4g" alt="Archival silver-gelatin photograph of Pz.Kpfw. VI Tiger I heavy tank" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">SERIES PRODUCTION</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-1942-SD181 · 1942–1944</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Pz.Kpfw. VI Tiger Ausf. E</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">HENSCHEL &amp; SOHN · HEAVY TANK</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Heavy breakthrough platform pairing 100 mm frontal Krupp armour with the 8.8 cm KwK 36 L/56 gun and hydraulic steering.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">57.0 t · 700 PS · 8.8 cm L/56</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 5 (6 cols): Sturmgeschütz III Ausf. G -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="wehrmacht" data-category="Assault Gun" data-status="production" data-search="sturmgeschutz stug iii ausf g sd.kfz. 142/1 alkett 1942 1945 assault gun" data-title="Sturmgeschütz III Ausf. G" data-code="INV-1942-SD142" data-era="ERA II · WEHRMACHT (1942–1945)" data-manufacturer="Alkett, Berlin-Borsigwalde" data-armament="7.5 cm StuK 40 L/48" data-armour="80 mm Casemate Front" data-weight="23.9 t" data-engine="300 PS Maybach HL120 TRM" data-notes="Turretless casemate built on the proven Pz.Kpfw. III chassis, becoming Germany&#39;s most-produced tracked armoured fighting vehicle with over 10,000 units across all variants." class="catalogue-item lg:col-span-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfod_1a-DhiR5Hfo3s7eDlm_uo53vOAmCVcB6mM0oaWBzRongDXB2UT7l7Fy20Po9sXIkoL9J4ZwUe8mylhJb6-Xb4lckc1sUe5w6pHOho-2Bvr3xO9ANlWYBIac1hf0Ka_A0POxt6fqd-DV4fGhYSJbwSbqT2Lv172w36fWePB9vmXH40JkHrmrU5_4EtYx6BzyjxgLQbRntsNeJZCJeZeHbG1ZMr0B7d5hI1YDm5BvAb1lrrHABZgHPX" alt="Sturmgeschütz III Ausf. G casemate assault gun in dark museum gallery" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">SERIES PRODUCTION</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-1942-SD142 · 1942–1945</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Sturmgeschütz III Ausf. G</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">ALKETT · ASSAULT GUN / TANK DESTROYER</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Low-silhouette casemate assault gun on the Pz.Kpfw. III chassis, mounting the 7.5 cm StuK 40 L/48 for infantry support and anti-armour roles.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">23.9 t · 300 PS · 7.5 cm L/48</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 6 (5 cols): Pz.Kpfw. III Ausf. J -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="wehrmacht" data-category="Medium Tank" data-status="production" data-search="panzerkampfwagen iii ausf j sd.kfz. 141 daimler-benz 1941 1942" data-title="Pz.Kpfw. III Ausf. J" data-code="INV-1941-SD141" data-era="ERA II · WEHRMACHT (1941–1942)" data-manufacturer="Daimler-Benz / MAN / Henschel" data-armament="5 cm KwK 39 L/60" data-armour="50 mm Bolted / Welded RHA" data-weight="21.5 t" data-engine="300 PS Maybach HL120 TRM" data-notes="Standardized torsion-bar medium tank whose three-man turret layout—separating commander, gunner, and loader—became the international template for armoured crew ergonomics." class="catalogue-item lg:col-span-5 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[4/3] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_od4O46u5oZJKL0daoY2HFEHMZjlMXl375-Y83vU9OYVF6LaFETj0-WTnky1NRJ2YcIQjDNE-x8Iic9GELnS8N7_lyOvcyaOfYHjlw1Rci-2a4gtA5K_phNCH-JhZtc5m3mSIO9UyfPtUISUdAZnrIOInls_5tzKx_sH0Iz1NvBmAlz4UQY1GRO9CWsrbLZ5m9SJEuQ0IdLi6DPGfCYrJwboIpXzfM4VNWC68XDn81yN-NfE-GFKPxVc" alt="Panzerkampfwagen III Ausf. J in matte panzer grey" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">SERIES PRODUCTION</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-1941-SD141 · 1941</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Pz.Kpfw. III Ausf. J</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">DAIMLER-BENZ · MEDIUM TANK</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Up-armoured 50 mm Ausf. J variant equipped with the long-barrelled 5 cm KwK 39 L/60 gun and torsion-bar suspension.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">21.5 t · 300 PS</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 7 (7 cols): Leopard 1A5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="coldwar" data-category="Main Battle Tank" data-status="production" data-search="leopard 1a5 bundeswehr krauss-maffei 1965 1987 cold war" data-title="Kampfpanzer Leopard 1A5" data-code="INV-1987-BW03" data-era="ERA III · COLD WAR (1965–1987)" data-manufacturer="Krauss-Maffei, Munich" data-armament="105 mm L7A3 Rifled Gun" data-armour="70 mm Rolled Steel + Add-On" data-weight="42.2 t" data-engine="830 PS MTU MB 838 CaM-500" data-notes="Final Cold War modernization of the 1965 Leopard 1, pairing high power-to-weight agility with the stabilized EMES 18 laser-rangefinder fire-control computer." class="catalogue-item lg:col-span-7 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDERthZmtnkwsUdWHtk-i4A5EZ3NyYOZ54YPFmtrUrldb2UddT6hl-CB5YWHkKEOQsE_w6dCt3uctzTe750w7A0pyXYFnTPZJvcuR81YhsN_zYYVCaUt9Fi2hVbNMvzZhmXqqLowNT4OEoZ4DcT5ND7sLwKVJQhPT0EvKPsr6KQkVW8i-QKhbr2Unj1_TAApvJJWoFwB_r695o50cG-QRS6byLYa1F1i5nUiOHuVqAAG7F9yiDyuMduz3JhtWg" alt="Cold War German Leopard 1A5 main battle tank" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">SERIES PRODUCTION</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-1987-BW03 · 1987</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Kampfpanzer Leopard 1A5</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">KRAUSS-MAFFEI · MAIN BATTLE TANK</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Mobility-focused Cold War main battle tank upgraded with EMES 18 thermal fire control and stabilized 105 mm L7A3 ordnance.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">42.2 t · 830 PS · 105 mm L7A3</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 8 (6 cols): Schützenpanzer Puma -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="contemporary" data-category="Infantry Fighting Vehicle" data-status="modern" data-search="schutzenpanzer puma ifv kmw rheinmetall psm 2015 modern" data-title="Schützenpanzer Puma" data-code="INV-2015-BW12" data-era="ERA IV · CONTEMPORARY (2015–PRESENT)" data-manufacturer="PSM (KMW &amp; Rheinmetall)" data-armament="30 mm MK 30-2/ABM Autocannon" data-armour="Modular A/C Composite Kits" data-weight="43.0 t" data-engine="1,088 PS MTU V10 892" data-notes="Tracked infantry fighting vehicle with an unmanned remote-controlled turret, decoupled crew compartment for blast protection, and air-transportable Protection Level A configuration." class="catalogue-item lg:col-span-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMP3zupEHh6e28bt4N1tUsYd6p7xMG7EBTkCE5FOtjqtPlY5W_C4NqnDtiuYi01EGPbyvDZE49CuU1G1eMOdCX1HSTW915KEOpIHbWvU2UCpUbBkiS5cSSVQy9u1NXQ3RKc47hyr-VdVugFTfKoXort7JkxO6XFV1FE4D7I9IgTt0u-1ZRfguu44Ly7ObXiY65Zr_WcQNn1CBuFQeZjZZ4iF0AyUMlXCfqF1xVQbJ0nm2BGXubzwu6WA" alt="Modern German Schützenpanzer Puma infantry fighting vehicle" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">MODERN PLATFORM</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-2015-BW12 · 2015</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Schützenpanzer Puma</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">PSM (KMW / RHEINMETALL) · INFANTRY FIGHTING VEHICLE</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Unmanned-turret tracked IFV featuring programmable 30 mm airburst ammunition and scalable modular composite armour.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">43.0 t · 1,088 PS · 30 mm ABM</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 9 (6 cols): GTK Boxer (8x8) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-period="contemporary" data-category="Wheeled Armoured" data-status="modern" data-search="gtk boxer 8x8 artec kmw rheinmetall 2009 modern wheeled" data-title="GTK Boxer (A2)" data-code="INV-2009-BW04" data-era="ERA IV · CONTEMPORARY (2009–PRESENT)" data-manufacturer="ARTEC (KNDS / Rheinmetall)" data-armament="FLW 200 / 30 mm Mission Module" data-armour="AMAP Modular Composite" data-weight="36.5 t" data-engine="720 PS MTU 8V 199 TE20" data-notes="Multi-role 8×8 wheeled armoured vehicle built around a standardized drive module and interchangeable mission modules swappable within one hour." class="catalogue-item lg:col-span-6 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYcR3ZJN1pDZIYQHbx37QUpFYTC1pJzFz8HVQn6GopvmkaJb80SaFxjsK55txg9B17J8KmVtqlc60ikl4riXjQAPM1GVP0AeaVOVvVGePh_j70X63YJHOE_l54DaSr6mUTXpbQ0I7VqfFM3Go4ylwb7SmA8Fukl1pRU86Y1hYQXxiDRxAvMqaANPElNaQqVyOKl3Djdpq2xi8RYy4nd5U1hwt62pMa2mgHv9XfAppg1UntgdkCqgu5DVw" alt="Modern German GTK Boxer 8x8 wheeled armoured vehicle" class="w-full h-full object-cover">
+              </div>
+              <header class="p-6 pb-3 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary px-2.5 py-0.5 rounded-sm uppercase" data-design-text-token="label-sm">MODERN PLATFORM</span>
+                  <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-md">INV-2009-BW04 · 2009</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">GTK Boxer (A2)</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">ARTEC · WHEELED ARMOURED (8×8)</span>
+              </header>
+              <div class="px-6 pb-6">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Modular 8×8 wheeled transport and command vehicle separating the common drive chassis from mission-specific armoured pods.
+                </p>
+              </div>
+            </div>
+            <footer class="px-6 py-3.5 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">36.5 t · 720 PS · 8×8 AWD</span>
+              <button type="button" class="open-dossier-btn inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface uppercase tracking-wider">
+                <span data-design-text-token="label-md">Open Dossier</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Empty State (hidden unless filters match 0 items) -->
+        <div id="empty-state" hidden class="border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-sm p-12 text-center flex flex-col items-center gap-4">
+          <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">NO MATCHING ARCHIVAL RECORDS</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">No vehicles match the selected criteria</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md" data-design-text-token="body-md">
+            Adjust the historical period, category, or search designation to restore entries from the permanent collection.
+          </p>
+          <button id="empty-reset-btn" type="button" class="mt-2 px-5 py-2.5 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-sm font-label text-label-md uppercase tracking-wider">
+            <span data-design-text-token="label-md">Show All 9 Records</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Vehicle Dossier Quick-Inspection Modal -->
+  <div id="dossier-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dossier-title" class="fixed inset-0 z-50 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 flex items-center justify-center p-4 lg:p-8">
+    <div class="w-full max-w-3xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+      <div class="px-6 py-4 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="dossier-code" class="font-label text-label-md text-light-secondary dark:text-dark-secondary uppercase tabular-nums" data-design-text-token="label-md">INV-000</span>
+          <span id="dossier-era" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">ERA</span>
+        </div>
+        <button id="close-dossier-btn" type="button" aria-label="Close vehicle dossier" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-secondary dark:hover:border-dark-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 lg:p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 id="dossier-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Vehicle Designation</h2>
+          <p id="dossier-manufacturer" class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-md">Manufacturer</p>
+        </div>
+        <p id="dossier-notes" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Technical archival summary.
+        </p>
+        <div class="grid grid-cols-2 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low divide-x divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">PRIMARY ARMAMENT</span>
+            <span id="dossier-armament" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">—</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">ARMOUR PROTECTION</span>
+            <span id="dossier-armour" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">—</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">COMBAT WEIGHT</span>
+            <span id="dossier-weight" class="font-label text-label-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="label-lg">—</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">POWERPLANT</span>
+            <span id="dossier-engine" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Museum Institutional Footer (Shell Parity with Homepage) -->
+  <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant py-12">
+    <div class="max-w-[1360px] mx-auto px-4 lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">PANZER ATLAS</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+            Digital Military Technology Museum &amp; Technical Archive. Preserving historical engineering documentation for scholarly research and public education.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-sm">EXHIBITION HALLS</span>
+          <a href="../panzer-atlas-home/PanzerAtlasHome.html#featured-dossier" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">Featured Dossier</a>
+          <a href="../panzer-atlas-home/PanzerAtlasHome.html#period-navigation" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">Chronological Index</a>
+          <a href="#catalogue-top" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">Equipment Catalogue</a>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-widest" data-design-text-token="label-sm">RESEARCH DESK</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Reading Room: Tue–Sun, 09:00–17:00 CET</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">ARCHIVE REF: PA-DE-2026-V1</span>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">© 2026 PANZER ATLAS · DEUTSCHES PANZERARCHIV</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">HISTORICAL &amp; TECHNICAL DOCUMENTATION</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const periodTabs = document.querySelectorAll('.period-tab');
+      const searchInput = document.getElementById('catalogue-search');
+      const categorySelect = document.getElementById('filter-category');
+      const statusSelect = document.getElementById('filter-status');
+      const items = document.querySelectorAll('.catalogue-item');
+      const resultCount = document.getElementById('result-count');
+      const activeFiltersEl = document.getElementById('active-filters');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const emptyState = document.getElementById('empty-state');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+      let activePeriod = 'all';
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const cat = categorySelect.value;
+        const status = statusSelect.value;
+        let visible = 0;
+
+        items.forEach((item) => {
+          const itemPeriod = item.getAttribute('data-period');
+          const itemCat = item.getAttribute('data-category');
+          const itemStatus = item.getAttribute('data-status');
+          const itemSearch = item.getAttribute('data-search') || '';
+
+          const matchesPeriod = activePeriod === 'all' || itemPeriod === activePeriod;
+          const matchesCat = cat === 'all' || itemCat === cat;
+          const matchesStatus = status === 'all' || itemStatus === status;
+          const matchesQuery = !query || itemSearch.includes(query);
+
+          if (matchesPeriod && matchesCat && matchesStatus && matchesQuery) {
+            item.removeAttribute('hidden');
+            visible += 1;
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+
+        resultCount.textContent = `SHOWING ${visible} OF ${items.length} ARCHIVAL RECORDS`;
+
+        if (visible === 0) {
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+
+        // Render active filter indicators
+        const chips = [];
+        if (activePeriod !== 'all') chips.push({ label: `PERIOD: ${activePeriod.toUpperCase()}`, clear: () => selectPeriod('all') });
+        if (cat !== 'all') chips.push({ label: `CATEGORY: ${cat.toUpperCase()}`, clear: () => { categorySelect.value = 'all'; applyFilters(); } });
+        if (status !== 'all') chips.push({ label: `STATUS: ${status.toUpperCase()}`, clear: () => { statusSelect.value = 'all'; applyFilters(); } });
+        if (query) chips.push({ label: `QUERY: "${query.toUpperCase()}"`, clear: () => { searchInput.value = ''; applyFilters(); } });
+
+        activeFiltersEl.innerHTML = '';
+        chips.forEach((chip) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-secondary dark:border-dark-secondary rounded-sm font-label text-label-sm text-light-secondary dark:text-dark-secondary uppercase';
+          btn.textContent = `${chip.label} ×`;
+          btn.addEventListener('click', chip.clear);
+          activeFiltersEl.appendChild(btn);
+        });
+
+        if (chips.length > 0) {
+          resetBtn.removeAttribute('hidden');
+        } else {
+          resetBtn.setAttribute('hidden', '');
+        }
+      }
+
+      function selectPeriod(period) {
+        activePeriod = period;
+        periodTabs.forEach((t) => {
+          const isMatch = t.getAttribute('data-period') === period;
+          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            t.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            t.classList.add('border-light-secondary', 'dark:border-dark-secondary', 'text-light-secondary', 'dark:text-dark-secondary');
+          } else {
+            t.classList.remove('border-light-secondary', 'dark:border-dark-secondary', 'text-light-secondary', 'dark:text-dark-secondary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+        });
+        applyFilters();
+      }
+
+      periodTabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectPeriod(tab.getAttribute('data-period')));
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      categorySelect.addEventListener('change', applyFilters);
+      statusSelect.addEventListener('change', applyFilters);
+
+      function resetAll() {
+        searchInput.value = '';
+        categorySelect.value = 'all';
+        statusSelect.value = 'all';
+        selectPeriod('all');
+      }
+
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+
+      // Vehicle Dossier Modal
+      const modal = document.getElementById('dossier-modal');
+      const closeModalBtn = document.getElementById('close-dossier-btn');
+
+      document.querySelectorAll('.open-dossier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.catalogue-item');
+          if (!card) return;
+          document.getElementById('dossier-code').textContent = card.getAttribute('data-code') || '';
+          document.getElementById('dossier-era').textContent = card.getAttribute('data-era') || '';
+          document.getElementById('dossier-title').textContent = card.getAttribute('data-title') || '';
+          document.getElementById('dossier-manufacturer').textContent = `MANUFACTURER: ${card.getAttribute('data-manufacturer') || ''}`;
+          document.getElementById('dossier-notes').textContent = card.getAttribute('data-notes') || '';
+          document.getElementById('dossier-armament').textContent = card.getAttribute('data-armament') || '';
+          document.getElementById('dossier-armour').textContent = card.getAttribute('data-armour') || '';
+          document.getElementById('dossier-weight').textContent = card.getAttribute('data-weight') || '';
+          document.getElementById('dossier-engine').textContent = card.getAttribute('data-engine') || '';
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      closeModalBtn.addEventListener('click', () => modal.setAttribute('hidden', ''));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,235 @@
+
+.development-section {
+  padding: 56px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-olive);
+}
+
+.development-container {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.development-heading {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.development-intro h2 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.development-intro p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.graph-legend {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 4px;
+}
+
+.graph-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+}
+
+.legend-gold {
+  background: var(--color-gold);
+}
+
+.legend-olive {
+  background: var(--color-olive-muted);
+}
+
+.graph-plate {
+  padding: 24px;
+  overflow: hidden;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-olive);
+  background-image:
+    linear-gradient(rgba(69, 72, 63, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69, 72, 63, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.graph-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lineage-svg {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+  height: auto;
+}
+
+.era-guide {
+  stroke: var(--color-olive);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.era-label {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.graph-connector {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.connector-gold {
+  stroke: var(--color-gold);
+}
+
+.connector-muted {
+  stroke: var(--color-text-muted);
+}
+
+.connector-olive {
+  stroke: var(--color-olive-muted);
+}
+
+.graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.graph-node rect {
+  fill: var(--color-surface);
+  stroke: var(--color-olive);
+  stroke-width: 1;
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.graph-node.node-featured rect {
+  fill: var(--color-surface-raised);
+  stroke-width: 1.2;
+}
+
+.graph-node.node-gold .node-year {
+  fill: var(--color-gold);
+}
+
+.graph-node.node-muted .node-year {
+  fill: var(--color-text-muted);
+}
+
+.graph-node.node-olive .node-year {
+  fill: var(--color-olive-muted);
+}
+
+.graph-node .node-year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.graph-node .node-name {
+  fill: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 15px;
+}
+
+.graph-node:hover rect,
+.graph-node:focus rect,
+.graph-node.node-selected rect {
+  fill: var(--color-olive);
+  stroke: var(--color-gold);
+  stroke-width: 1.8;
+}
+
+.graph-node.node-olive:hover rect,
+.graph-node.node-olive:focus rect,
+.graph-node.node-olive.node-selected rect {
+  stroke: var(--color-olive-muted);
+}
+
+.graph-annotation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-olive);
+}
+
+.graph-annotation p {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.graph-annotation span {
+  color: var(--color-gold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.graph-disclaimer {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  .development-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .graph-legend {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .development-section {
+    padding: 48px 18px;
+  }
+
+  .development-intro h2 {
+    font-size: 25px;
+  }
+
+  .graph-plate {
+    padding: 16px;
+  }
+
+  .graph-annotation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
