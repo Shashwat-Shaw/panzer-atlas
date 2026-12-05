@@ -5,6 +5,9 @@ import HistoricalOverview from '../components/dossier/HistoricalOverview'
 import TechnicalSpecifications from '../components/dossier/TechnicalSpecifications'
 import ArmourProfile from '../components/dossier/ArmourProfile'
 import ProductionHistory from '../components/dossier/ProductionHistory'
+import ArchivalPlateGallery from '../components/dossier/ArchivalPlateGallery'
+import SourcesAndReferences from '../components/dossier/SourcesAndReferences'
+import RelatedVehicles from '../components/dossier/RelatedVehicles'
 
 const vehicleData: Record<string, {
   designation: string
@@ -118,6 +121,9 @@ export default function EquipmentDossier() {
 <TechnicalSpecifications />
 <ArmourProfile />
 <ProductionHistory />
+<ArchivalPlateGallery plates={[]} />
+<SourcesAndReferences sources={[]} />
+<RelatedVehicles relationships={[]} />
       </div>
     </main>
   )

@@ -1,410 +1,218 @@
 
-<div align="center">
-
 # PANZER ATLAS
 
-### A DIGITAL ARCHIVE OF GERMAN ARMOURED VEHICLE DEVELOPMENT
+### From Panzer I to Leopard 2.
 
-**HISTORY · ENGINEERING · INDUSTRIAL DEVELOPMENT**
+**A Digital Archive of German Armoured Vehicle Development**
 
-<br/>
-
-An interactive historical and technical research platform documenting the evolution of German armoured vehicles — from early experimental designs to contemporary armoured systems.
-
-<br/>
-
-[![Project](https://img.shields.io/badge/PROJECT-PANZER%20ATLAS-45483F?style=for-the-badge)](https://github.com/Shashwat-Shaw/panzer-atlas)
-[![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-B99A58?style=for-the-badge)](https://github.com/Shashwat-Shaw/panzer-atlas)
-[![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-
-<br/>
-
-**A structured record of armoured engineering and historical development.**
-
-</div>
+<p align="center">
+  <em>HISTORY · ENGINEERING · INDUSTRIAL DEVELOPMENT</em>
+</p>
 
 ---
 
-## 01 — Project Overview
+## Overview
 
-**PANZER ATLAS** is an educational digital archive dedicated to the historical, technical and industrial development of German armoured vehicles.
+**PANZER ATLAS** is a historical and technical archive documenting the development of German armoured fighting vehicles, from the interwar period to contemporary platforms.
 
-The platform aims to bring together historical research, engineering specifications, production records, archival material and vehicle development relationships within a single structured environment.
+The project aims to bring historical research, engineering specifications, production records, archival material, and documented vehicle relationships together in one structured digital archive.
 
-Rather than functioning as a conventional vehicle catalogue, PANZER ATLAS focuses on the evolution of armoured engineering.
+Rather than presenting vehicles as isolated entries, PANZER ATLAS is being designed to help users explore the wider historical and technological context behind their development.
 
-It explores how individual vehicles originated, how their designs developed, which engineering concepts influenced later platforms, and how historical and industrial circumstances shaped successive generations.
-
-The initial collection is planned to document **30 German armoured vehicles**, with an expandable architecture designed to accommodate additional platforms.
-
-### Core Philosophy
-
-> Every vehicle is part of a larger engineering and historical story. PANZER ATLAS aims to document not only the machines themselves, but also the relationships, decisions and developments that connect them.
+The final archive is planned to cover **30 carefully selected vehicle and platform records**.
 
 ---
 
-## 02 — Historical Scope
+## Current Development Status
 
-The archive is organised around four broad historical periods.
+**Milestone 3 — Visual Shell: Complete**
 
-| Period | Coverage |
-|:---|:---|
-| **Interwar Development** | Early armoured vehicle concepts, experimental platforms, prototypes and the development of German armoured doctrine. |
-| **Second World War** | Tanks, assault guns, tank destroyers, reconnaissance vehicles and other armoured platforms developed and used during the war. |
-| **Cold War** | Post-war German armoured engineering, Bundeswehr vehicle development and the evolution of NATO-compatible platforms. |
-| **Contemporary Systems** | Modern German armoured vehicles, advanced protection systems and contemporary military engineering. |
+The frontend foundation and visual structure of the application are implemented.
 
-The collection will include different categories of armoured platforms:
+Current functionality includes:
 
-- Main battle tanks
-- Light and medium tanks
-- Heavy tanks
-- Infantry fighting vehicles
-- Armoured personnel carriers
-- Assault guns and tank destroyers
-- Reconnaissance vehicles
-- Experimental and prototype platforms
-- Specialised armoured systems
+- Responsive homepage and navigation.
+- Equipment catalogue interface.
+- Reusable vehicle dossier layout.
+- Historical overview and technical specification sections.
+- Armour profile and production history sections.
+- Archival plate gallery interface.
+- Sources and historical references interface.
+- Historically related vehicles interface.
+- Desktop and mobile layouts.
+- Basic route handling and unknown-vehicle handling.
+
+The dossier currently uses provisional demonstration content. Historical claims, technical figures, photographs, and vehicle relationships will undergo research and source verification before being treated as authoritative archive records.
 
 ---
 
-## 03 — Platform Features
+## Interface Preview
 
-### A. Historical Equipment Catalogue
+*Screenshots will be added here as the application and its data-driven features mature.*
 
-A central searchable collection of German armoured vehicles.
+Planned captures:
+
+- Homepage
+- Equipment catalogue
+- Vehicle dossier
+- Historical development graph
+- Vehicle comparison
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Language | TypeScript |
+| Frontend | React |
+| Build Tool | Vite |
+| Routing | React Router |
+| Styling | Custom CSS |
+| Icons | Lucide React |
+| Development Environment | GitHub Codespaces |
+| Version Control | Git and GitHub |
+
+### Planned Technologies
+
+The following technologies are part of the approved architecture but have not yet been integrated:
+
+| Technology | Planned Purpose |
+|---|---|
+| Supabase PostgreSQL | Structured archive database |
+| Supabase Auth | Protected administration |
+| Supabase Edge Functions | Secure server-side operations |
+| React Flow | Interactive historical development graph |
+| Google Gemini API | Archive-grounded research assistant |
+| Vitest | Automated testing |
+| GitHub Actions | Continuous integration |
+| Docker + Nginx | Reproducible deployment preview |
+| Vercel | Production hosting |
+
+---
+
+## Planned Archive Structure
+
+### 1. Equipment Catalogue
+
+A curated catalogue of 30 German armoured vehicle and platform records.
+
+Planned catalogue capabilities include:
+
+- Search by vehicle name and designation.
+- Historical period and category filters.
+- Dedicated vehicle dossiers.
+- Consistent classification and metadata.
+
+### 2. Vehicle Dossiers
+
+Each vehicle will have a dedicated research-oriented dossier.
+
+The planned dossier structure contains eight sections:
+
+| Section | Description |
+|---|---|
+| Identity & Classification | Vehicle designation, category, and identification |
+| Historical Overview | Development background and chronological milestones |
+| Technical Specifications | Technical characteristics with verification states |
+| Armour Profile | Armour characteristics and engineering illustrations |
+| Production History | Production records and historical variants |
+| Archival Plate Gallery | Photographs and technical illustrations with attribution |
+| Sources & References | Research references and historical documentation |
+| Related Vehicles | Historically supported development and technical relationships |
+
+Not every vehicle will have information available for every section. Missing or inapplicable information will be identified rather than fabricated.
+
+### 3. Historical Development Graph
+
+A central planned feature of PANZER ATLAS.
+
+The graph will represent vehicles as nodes and historically documented relationships as connections.
 
 Planned capabilities:
 
-- Browse the complete vehicle collection.
-- Filter by historical period.
-- Filter by vehicle classification.
-- Search by designation, alternate name or manufacturer.
-- Access individual vehicle dossiers.
-- Explore vehicles chronologically.
-- Navigate between historically related platforms.
+- Interactive navigation.
+- Zooming and panning.
+- Historical period filters.
+- Relationship-type filters.
+- Navigation between connected vehicle dossiers.
 
-The initial collection will contain 30 researched vehicle records.
+Relationships will distinguish design influence, development succession, shared chassis, derived platforms, and operational replacement. Chronology alone will not be treated as evidence of direct design inheritance.
 
-### B. Individual Equipment Dossiers
+### 4. Vehicle Comparison
 
-Each vehicle will have a dedicated historical and technical dossier using a consistent archival layout.
+A structured comparison interface for examining selected vehicles and variants.
 
-The planned dossier structure includes:
+Planned features:
 
-| Section | Information |
-|:---|:---|
-| **Vehicle Identity** | Official designation, alternate names, classification, manufacturer, country and service introduction. |
-| **Historical Overview** | Origins, development history, operational context and chronological milestones. |
-| **Technical Specifications** | Dimensions, weight, engine, mobility, armament, optics, communications and crew configuration. |
-| **Armour Profile** | Armour thickness, layout, material information, protection characteristics and technical illustrations. |
-| **Production & Variants** | Manufacturing history, production periods, factories, production batches and historical variants. |
-| **Archival Plate Gallery** | Historical photographs, technical drawings, vehicle profiles and archival visual material. |
-| **Sources & References** | Bibliographic references, archival collections, source notes and verification information. |
-| **Related Vehicles** | Historically supported relationships to other vehicles in the collection. |
+- Side-by-side technical specifications.
+- Compatible attribute comparisons.
+- Derived engineering calculations.
+- Clear representation of unavailable and disputed values.
 
-The dossier architecture will be reusable across the entire collection, while the content remains specific to each vehicle.
+### 5. Research Assistant
 
-### C. Historical Development Lineage
+An AI-assisted research interface powered by Google Gemini.
 
-One of the central features of PANZER ATLAS will be an interactive development graph.
+The intended system will retrieve relevant archive records and references before generating responses.
 
-It will visualise the historical and engineering relationships between vehicles across different periods.
+The assistant will be designed to distinguish documented facts from interpretation and acknowledge when the archive does not contain sufficient evidence.
 
-Planned relationship categories:
+### 6. Administration
 
-| Relationship | Meaning |
-|:---|:---|
-| `DESIGN_INFLUENCE` | A documented design or engineering influence. |
-| `DEVELOPMENT_SUCCESSOR` | A vehicle developed as a successor to an earlier platform. |
-| `SHARES_CHASSIS` | Vehicles sharing a common chassis or platform. |
-| `DERIVED_FROM` | A vehicle directly derived from another design. |
-| `REPLACED_IN_SERVICE` | A vehicle that replaced another in a service role. |
+A simple protected administrative workflow for maintaining:
 
-Planned graph capabilities:
+- Vehicle records.
+- Technical specifications.
+- Historical events.
+- Variants.
+- Sources.
+- Archival media.
+- Vehicle relationships.
 
-- Interactive vehicle nodes.
-- Historical development connections.
-- Relationship-specific visual indicators.
-- Vehicle information on node selection.
-- Navigation from graph nodes to individual dossiers.
-- Chronological exploration of vehicle development.
-- Filtering by historical period and vehicle category.
-
-**Historical accuracy is essential:** chronological succession will not automatically be treated as direct design influence. Every relationship should have supporting historical evidence.
-
-### D. Archival Documents
-
-A dedicated archival section for historical and technical reference material.
-
-Planned material includes:
-
-- Technical manuals
-- Original production drawings
-- Vehicle assembly documentation
-- Maintenance and service manuals
-- Historical photographs
-- Experimental and trial documentation
-- Engineering reports
-- Period-specific reference material
-
-Where available, documents will include source attribution, dates, descriptions and relevant licensing information.
-
-### E. Vehicle Comparison
-
-A comparison interface allowing users to examine multiple vehicles side by side.
-
-Planned comparison categories:
-
-- Dimensions and weight
-- Engine and automotive characteristics
-- Maximum speed and mobility
-- Main and secondary armament
-- Armour protection
-- Crew configuration
-- Production periods
-- Historical development context
-
-The objective is to make technical differences understandable without separating them from their historical context.
-
-### F. AI-Powered Historical Research Assistant
-
-PANZER ATLAS will include an AI-assisted research companion powered by Google Gemini.
-
-The assistant is intended to help users explore the archive, understand historical developments and discover relationships between vehicles.
-
-Planned capabilities:
-
-- Natural-language questions about vehicles.
-- Explanations of historical development.
-- Technical specification queries.
-- Side-by-side vehicle comparisons.
-- Exploration of development relationships.
-- Discovery of related vehicles and historical events.
-- Assistance in locating relevant archival references.
-- Contextual links to vehicle dossiers and source records.
-
-The assistant will retrieve relevant information from the PANZER ATLAS database before generating responses.
-
-**Evidence-aware responses are a core requirement.** The assistant should distinguish documented facts from estimates and uncertain information. It should not invent specifications, historical relationships or archival references.
+The research and verification process will remain manually supervised.
 
 ---
 
-## 04 — Research & Historical Verification
+## Historical Research Standards
 
-PANZER ATLAS is intended to be a research-oriented archive rather than a collection of unsourced vehicle descriptions.
+Historical accuracy is a core principle of PANZER ATLAS.
 
-The research process will prioritise:
+The archive will follow these guidelines:
 
-- Historical literature and technical reference books.
-- Original technical documentation where accessible.
-- Archival photographs and production records.
-- Manufacturer and institutional publications.
-- Credible historical research.
-- Cross-verification of conflicting information.
+- Important historical and technical claims should be traceable to credible references.
+- Specifications should identify their applicable vehicle variant where necessary.
+- Estimates, disputed figures, and uncertain information should be represented transparently.
+- Archival photographs and illustrations should include appropriate attribution and rights information.
+- Historical relationships should be supported by evidence.
+- AI-generated summaries will not be treated as independent historical verification.
 
-### Information Classification
-
-Technical and historical information will be assigned appropriate verification states.
-
-| Status | Meaning |
-|:---|:---|
-| **Verified** | Supported by reviewed and documented sources. |
-| **Estimated** | An approximate value supported by available evidence. |
-| **Unverified** | Information awaiting sufficient source confirmation. |
-| **Not Available** | No reliable information currently available in the archive. |
-
-Sources will be associated with relevant records wherever possible.
-
-The archive will also distinguish between historical photographs, modern museum photographs, technical illustrations and reconstructed visual material.
-
-Images and documents will be attributed appropriately, with licensing and usage information recorded where available.
+The objective is not simply to collect information, but to organise it into a traceable and useful historical reference.
 
 ---
 
-## 05 — Database Architecture
+## Development Roadmap
 
-The platform is planned around **Supabase and PostgreSQL**.
+| Milestone | Focus | Status |
+|---|---|---|
+| M1 | Repository and development environment | Complete |
+| M2 | React, Vite, TypeScript foundation and routing | Complete |
+| M3 | Homepage, catalogue and reusable dossier visual shell | Complete |
+| M4 | Domain types and offline data foundation | Upcoming |
+| M5 | Supabase database and security | Planned |
+| M6 | Historical research and initial vehicle dataset | Planned |
+| M7 | Data-driven dossier integration | Planned |
+| M8 | Interactive historical development graph | Planned |
+| M9 | Vehicle comparison | Planned |
+| M10 | Gemini research assistant | Planned |
+| M11 | Administration, testing and CI | Planned |
+| M12 | Deployment and release | Planned |
 
-Instead of hardcoding vehicle information into frontend components, the final application will retrieve structured records from a central database.
-
-### Planned Database Schema
-
-| Table | Purpose |
-|:---|:---|
-| `equipment` | Primary vehicle identity and classification records. |
-| `variants` | Historical and production variants. |
-| `specifications` | Technical specifications and verification status. |
-| `relationships` | Typed connections between vehicles. |
-| `development_events` | Historical milestones and development events. |
-| `sources` | Bibliographic references and archival sources. |
-| `media` | Photographs, drawings and other visual material. |
-
-### Database Objectives
-
-- Centralised vehicle information.
-- Consistent records across all dossiers.
-- Structured technical specifications.
-- Evidence and source attribution.
-- Historical relationship management.
-- Searchable and filterable records.
-- Expandability beyond the initial 30 vehicles.
-
-The database will act as the primary source of structured information for the catalogue, dossiers, comparison interface and AI research assistant.
+The final archive will contain 30 vehicle/platform records. Initial research and integration will begin with a smaller batch of 6–8 carefully selected vehicles.
 
 ---
 
-## 06 — AI & Application Architecture
-
-The planned application architecture separates the user interface, historical data and AI integration.
-
-### Technology Stack
-
-| Technology | Role |
-|:---|:---|
-| **React** | Frontend application framework. |
-| **TypeScript** | Type-safe application development. |
-| **Vite** | Development environment and build tooling. |
-| **Tailwind CSS** | Utility-first styling. |
-| **React Router** | Application navigation and routing. |
-| **Lucide React** | Interface iconography. |
-| **React Flow** | Interactive historical development graph. |
-| **Supabase** | PostgreSQL database and authentication. |
-| **Supabase Edge Functions** | Secure backend operations and AI integration. |
-| **Google Gemini** | AI-assisted historical research. |
-| **Vercel** | Planned application deployment. |
-| **GitHub** | Version control and project collaboration. |
-
-### Planned AI Request Flow
-
-1. A user submits a question through the PANZER ATLAS interface.
-2. A secure backend function receives the request.
-3. Relevant vehicle records and supporting references are retrieved from Supabase.
-4. The retrieved context is passed to Google Gemini.
-5. Gemini generates a response grounded in the available archive information.
-6. The frontend displays the response with links to relevant records and sources.
-
-API credentials will remain on the server side rather than being exposed in the frontend.
-
----
-
-## 07 — Visual Identity & Interface Design
-
-PANZER ATLAS follows a restrained military-technical archival design language.
-
-The interface is intended to resemble a digital historical reference archive rather than a conventional commercial website.
-
-### Design Direction
-
-| Element | Direction |
-|:---|:---|
-| **Primary Background** | Charcoal and graphite. |
-| **Surface Colours** | Dark grey and muted metallic tones. |
-| **Accent Colours** | Olive green and antique gold. |
-| **Headings** | Gelasio. |
-| **Body Typography** | PT Sans. |
-| **Technical Labels** | Spline Sans Mono. |
-| **Visual Language** | Archival grids, technical annotations, structured tables and restrained detailing. |
-
-The visual system will be consistent across the homepage, catalogue, vehicle dossiers, development graph and archival sections.
-
-Technical illustrations and vehicle imagery will be progressively replaced with appropriately sourced and attributed material.
-
----
-
-## 08 — Planned Application Structure
-
-```text
-panzer-atlas/
-│
-├── public/
-│   └── images/
-│       └── vehicles/
-│
-├── src/
-│   ├── assets/
-│   │
-│   ├── components/
-│   │   ├── dossier/
-│   │   ├── home/
-│   │   ├── catalogue/
-│   │   ├── lineage/
-│   │   ├── archive/
-│   │   ├── comparison/
-│   │   └── layout/
-│   │
-│   ├── pages/
-│   │   ├── Home.tsx
-│   │   ├── Catalogue.tsx
-│   │   ├── EquipmentDossier.tsx
-│   │   ├── Lineage.tsx
-│   │   ├── Archive.tsx
-│   │   └── Comparison.tsx
-│   │
-│   ├── services/
-│   │   ├── equipment.ts
-│   │   ├── relationships.ts
-│   │   └── researchAssistant.ts
-│   │
-│   ├── types/
-│   │
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-│
-├── supabase/
-│   └── functions/
-│
-├── .stitch/
-│   └── designs/
-│
-├── package.json
-└── README.md
-```
-
-*This represents the intended architecture. Additional modules and directories will be introduced as development progresses.*
-
----
-
-## 09 — Development Roadmap
-
-The project will be developed incrementally, with the frontend foundation preceding database integration and historical data population.
-
-| Milestone | Development Stage |
-|:---:|:---|
-| **M1** | Development environment and project setup |
-| **M2** | React and TypeScript foundation |
-| **M3** | Frontend visual shell and reusable components |
-| **M4** | Supabase database foundation |
-| **M5** | Historical research and initial vehicle data |
-| **M6** | Equipment database and catalogue integration |
-| **M7** | Dynamic vehicle dossiers |
-| **M8** | Interactive development lineage graph |
-| **M9** | Vehicle comparison functionality |
-| **M10** | Gemini-powered research assistant |
-| **M11** | Administration, data quality and content management |
-| **M12** | Deployment and final platform refinement |
-
-### Final Project Objectives
-
-The intended completed platform will provide:
-
-- A researched collection of 30 initial German armoured vehicles.
-- Individual, database-driven vehicle dossiers.
-- Historical and technical documentation.
-- Interactive equipment catalogue and search.
-- A historically supported development lineage graph.
-- Archival photographs, documents and technical illustrations.
-- Vehicle comparison functionality.
-- Source attribution and information verification.
-- An AI-powered historical research assistant.
-- A scalable database architecture.
-- A responsive, publicly accessible web application.
-
----
-
-## 10 — Installation & Local Development
+## Local Development
 
 ### Prerequisites
 
@@ -412,99 +220,73 @@ The intended completed platform will provide:
 - npm
 - Git
 
-### Clone the Repository
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Shashwat-Shaw/panzer-atlas.git
+```
+
+Navigate into the project:
+
+```bash
 cd panzer-atlas
 ```
 
-### Install Dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Start the Development Server
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite.
+Vite will provide a local development URL, normally:
 
-### Production Build
-
-```bash
-npm run build
+```text
+http://localhost:5173
 ```
 
-### TypeScript Check
+### Available Commands
 
-```bash
-npx tsc -b
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
-Database and AI functionality will require the relevant Supabase project configuration and securely managed environment variables once those stages are implemented.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and create production build |
 
 ---
 
-## 11 — Current Development Status
+## Project Philosophy
 
-**PANZER ATLAS is currently under active development.**
+PANZER ATLAS is being developed around three principles:
 
-The initial frontend foundation has been established, including:
+**Historical Integrity**
 
-- React and TypeScript application setup.
-- Shared navigation and footer.
-- Homepage visual structure.
-- Interactive historical period navigation.
-- Equipment catalogue with search and filters.
-- Reusable equipment dossier foundation.
-- Historical overview section.
-- Technical specifications section.
-- Armour profile and schematic.
-- Production history and variants section.
+A credible archive must distinguish established facts, conflicting accounts, estimates, and unknown information.
 
-The remaining dossier sections, database integration, researched records, interactive graph, comparison functionality and AI assistant are planned development stages.
+**Engineering Context**
 
-The current frontend includes provisional demonstration content. It should not be interpreted as a completed or independently verified historical archive.
+Technical specifications become more meaningful when examined alongside design decisions, industrial constraints, and historical development.
+
+**Structured Research**
+
+Information should be organised, referenced, and connected rather than presented as disconnected collections of facts.
 
 ---
 
-## 12 — Project Information
+## Project Information
 
-| Attribute | Details |
-|:---|:---|
-| **Project Name** | PANZER ATLAS |
-| **Project Type** | Full-Stack Historical Research & Digital Archive |
-| **Domain** | Military History · Armoured Engineering · Industrial Development |
-| **Initial Collection** | 30 Vehicles |
-| **Frontend** | React + TypeScript |
-| **Database** | Supabase / PostgreSQL |
-| **AI Integration** | Google Gemini |
-| **Repository** | [GitHub — PANZER ATLAS](https://github.com/Shashwat-Shaw/panzer-atlas) |
+**Project:** PANZER ATLAS  
+**Category:** Full-Stack Web Development · Historical Research · Digital Archiving  
+**Repository:** [Shashwat-Shaw/panzer-atlas](https://github.com/Shashwat-Shaw/panzer-atlas)  
+**Development Environment:** GitHub Codespaces
 
 ---
 
-<div align="center">
-
-### PANZER ATLAS
-
-**HISTORY · ENGINEERING · INDUSTRIAL DEVELOPMENT**
-
-<br/>
-
-*A structured digital record of German armoured vehicle development.*
-
-<br/>
-
-<sub>Built for historical exploration, technical understanding and archival research.</sub>
-
-</div>
+*PANZER ATLAS is an independent educational and historical research project. It is intended for public learning and documentation.*
